@@ -24,6 +24,30 @@
           "value": "这一问考察在猜想 1.2 的切割上界下精确满足逐色均分时，各份按同一估值计算的总价值能接近到什么程度。所求估计与颜色数和项链长度无关。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty assignment has zero cuts and zero values. Unused colour classes can be removed from a nonempty necklace with a weakly smaller cut allowance. One colour and identically zero valuation are both allowed.",
+        "correspondence": {
+          "conclusion": "An allocation meets exact per-colour quotas and uses at most (t−1)(k+1) cuts, and all absolute pairwise value differences are bounded by c_t times the largest bead value.",
+          "correspondence": "A labelled partition gives its owner map and the owner fibres recover the partition. Adjacent owner changes count the necessary cuts. Fibre intersections and sums compute the colour counts and totals.",
+          "definitions": "Beads are linearly ordered, bundles are preimages of recipient labels, cuts are adjacent owner changes, and additive totals are finite sums. The global maximum has value zero on an empty necklace.",
+          "hypotheses": "There are at least two recipients and at least one colour. Bead values are common and nonnegative, and each colour count is divisible by the recipient count.",
+          "reviewer": "site-review-bNxlpJjTINk3liOlzLGTa3gbzyeBkFbgnsY4g-vo-Nw",
+          "scope": "This target fixes the displayed approximation in the second question for arbitrary t and k. Question 6.1 first question uses EF1 with an additive cut allowance. Question 6.2 uses recipient-dependent valuations. Conjecture 1.2 uses EF1 at the base cut budget.",
+          "source_statement": "ArXiv:2612.09956v1, p. 24, §6.2, the second question of Question 6.1, read with Definition 1.1 and Conjecture 1.2 on p. 2."
+        },
+        "dependencies": "Interpretation uses sections 1.1–1.2 and 6.2 of the pinned preprint. Lean uses Mathlib finite sets and real arithmetic. Alon 1987 provides continuous existence for the written solution.",
+        "domains": "Lean uses natural counts, finite ordinal indices and real bead values. The existential real discrepancy constant precedes all necklace and valuation inputs.",
+        "evidence": {
+          "audit_sha256": "ba2c46d24843c446589c901c17e2e120eb063ef39734aa7bf2a78cb31e7e0a28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83a43b96e4999dcdad16f5ff6e502a57c600117f6ff341795070bf04cb611246"
+        },
+        "nonvacuity": "For each t at least two, take one colour and t beads, one of value 1 and the rest of value 0. The hypotheses hold, each share must receive one bead, and the absolute difference equals 1 for some pair.",
+        "preparer": "site-publication-039353a1571ffc26c1da831def20c590b39ff8f5",
+        "reviewer": "site-review-bNxlpJjTINk3liOlzLGTa3gbzyeBkFbgnsY4g-vo-Nw",
+        "source_sha256": "9123b992929e62f4adfbbc111eeeccaf292358e0099b3ccf392443bdb168c0dc",
+        "target_digest": "dfa851a06abb6c626c2bdf8a17ebe76fb578c5513e8c072dbdb4e37ee8bbf64a"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "039353a1571ffc26c1da831def20c590b39ff8f5",
         "sha256": "9123b992929e62f4adfbbc111eeeccaf292358e0099b3ccf392443bdb168c0dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dfa851a06abb6c626c2bdf8a17ebe76fb578c5513e8c072dbdb4e37ee8bbf64a"
     }
   }

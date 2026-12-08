@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $t\\geq 2$, does there exist a nonnegative real constant $c_t$ such that the following holds for every integer $k\\geq 1$?",
+      "id": "uniform-constant",
+      "lean_fragment": "∀ (t : ℕ), 2 ≤ t →\n    ∃ discrepancy : ℝ, 0 ≤ discrepancy ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x_1,\\ldots,x_n$ be the beads of a finite open necklace in their linear order. Each bead has one of $k$ colours and a nonnegative real value $v(x)$ under a common additive valuation. The number of beads of each colour is divisible by $t$.",
+      "id": "open-necklace-and-valuation",
+      "lean_fragment": "∀ (n k : ℕ) (colour : Fin n → Fin k) (value : Fin n → ℝ),\n        1 ≤ k →\n        (∀ bead, 0 ≤ value bead) →\n        (∀ c, t ∣ (necklaceColourClass colour c).card) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can the beads be partitioned into $t$ labelled bundles $B_1,\\ldots,B_t$ so that each colour occurs equally often in each bundle",
+      "id": "exact-colour-quotas",
+      "lean_fragment": "∃ owner : Fin n → Fin t,\n          (∀ (c : Fin k) (i j : Fin t),\n            ((necklaceBundle owner i) ∩ (necklaceColourClass colour c)).card =\n            ((necklaceBundle owner j) ∩ (necklaceColourClass colour c)).card) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are at most $(t-1)(k+1)$ cuts",
+      "id": "cut-cap",
+      "lean_fragment": "necklaceCutCount owner ≤ (t - 1) * (k + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|v(B_i)-v(B_j)|\\leq c_t M\\qquad\\text{for all }i,j,$$\nwhere $v(B)=\\sum_{x\\in B}v(x)$ and $M$ is the maximum value of a bead on the entire necklace, with $M=0$ for the empty necklace?",
+      "id": "global-discrepancy",
+      "lean_fragment": "∀ i j : Fin t,\n            |necklaceBundleValue value owner i - necklaceBundleValue value owner j| ≤\n              discrepancy * necklaceMaximumValue value",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-039353a1571ffc26c1da831def20c590b39ff8f5",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a discrepancy constant for each recipient count, valid for every necklace and common valuation. The bound is scaled by the maximum bead value over the entire necklace.",
+      "credit": "Noga Alon, Zuzanna Grabarz, Jarosław Grytczuk, and Marta Więcławska posed Question 6.1 in Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, §6.2, p. 24. Their Theorems 2.1 and 5.1 provide EF1 for two recipients and for three recipients with one colour, respectively. Noga Alon proved the continuous splitting theorem in 1987.",
+      "motivation": "How closely can the bundle values agree when every colour is divided exactly at the cut budget of Conjecture 1.2?",
+      "statement": "For every integer $t\\geq 2$, does there exist a nonnegative real constant $c_t$ such that the following holds for every integer $k\\geq 1$?\n\nLet $x_1,\\ldots,x_n$ be the beads of a finite open necklace in their linear order. Each bead has one of $k$ colours and a nonnegative real value $v(x)$ under a common additive valuation. The number of beads of each colour is divisible by $t$.\n\nCan the beads be partitioned into $t$ labelled bundles $B_1,\\ldots,B_t$ so that each colour occurs equally often in each bundle, there are at most $(t-1)(k+1)$ cuts, and\n$$|v(B_i)-v(B_j)|\\leq c_t M\\qquad\\text{for all }i,j,$$\nwhere $v(B)=\\sum_{x\\in B}v(x)$ and $M$ is the maximum value of a bead on the entire necklace, with $M=0$ for the empty necklace? A cut is counted for each pair of consecutive beads assigned to different bundles.",
+      "title": "Pairwise value discrepancy in fair necklace splitting (Alon–Grabarz–Grytczuk–Więcławska, Question 6.1, second question)"
+    },
+    "zh": {
+      "contribution": "对每个参与人数选一个常数，要求它对任意合格的项链和共同估值都适用。两两价值差以整条项链的最大珠值为尺度。",
+      "credit": "Noga Alon、Zuzanna Grabarz、Jarosław Grytczuk 和 Marta Więcławska 在 arXiv:2612.09956v1 第 24 页 §6.2 提出问题 6.1。该文定理 2.1 和 5.1 分别给出二人与三人单色的 EF1 结果。连续分割定理由 Noga Alon 于 1987 年证明。",
+      "motivation": "在猜想 1.2 的切割上界内逐色均分时，各份的总价值能接近到什么程度？",
+      "statement": "对每个整数 $t\\geq 2$，是否存在一个非负实常数 $c_t$，使得对任意整数 $k\\geq 1$ 都有以下结论？\n\n设 $x_1,\\ldots,x_n$ 是有限开口项链上按直线顺序排列的珠子。每颗珠子的颜色取自 $k$ 种颜色。所有参与者共用同一个加性估值，每颗珠子 $x$ 的价值 $v(x)$ 是非负实数。每种颜色的珠子数都可被 $t$ 整除。\n\n能否将全部珠子分成 $t$ 份 $B_1,\\ldots,B_t$，使得每种颜色在各份中的珠子数相同，切割次数至多为 $(t-1)(k+1)$，且\n$$|v(B_i)-v(B_j)|\\leq c_t M\\qquad\\text{对任意 }i,j,$$\n其中 $v(B)=\\sum_{x\\in B}v(x)$，$M$ 是整条项链上最大的一颗珠子的价值，空项链约定 $M=0$？每对分在不同份中的相邻珠子计一次切割。",
+      "title": "公平项链分割中的两两价值差（Alon–Grabarz–Grytczuk–Więcławska 问题 6.1 第二问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-175338-0CDA-FairNecklaceSplittingPairwiseValueDiscrepancy",
+  "review_scope": {
+    "boundary_cases": "The empty assignment has zero cuts and zero values. Unused colour classes can be removed from a nonempty necklace with a weakly smaller cut allowance. One colour and identically zero valuation are both allowed.",
+    "correspondence": {
+      "conclusion": "An allocation meets exact per-colour quotas and uses at most (t−1)(k+1) cuts, and all absolute pairwise value differences are bounded by c_t times the largest bead value.",
+      "correspondence": "A labelled partition gives its owner map and the owner fibres recover the partition. Adjacent owner changes count the necessary cuts. Fibre intersections and sums compute the colour counts and totals.",
+      "definitions": "Beads are linearly ordered, bundles are preimages of recipient labels, cuts are adjacent owner changes, and additive totals are finite sums. The global maximum has value zero on an empty necklace.",
+      "hypotheses": "There are at least two recipients and at least one colour. Bead values are common and nonnegative, and each colour count is divisible by the recipient count.",
+      "reviewer": "site-review-bNxlpJjTINk3liOlzLGTa3gbzyeBkFbgnsY4g-vo-Nw",
+      "scope": "This target fixes the displayed approximation in the second question for arbitrary t and k. Question 6.1 first question uses EF1 with an additive cut allowance. Question 6.2 uses recipient-dependent valuations. Conjecture 1.2 uses EF1 at the base cut budget.",
+      "source_statement": "ArXiv:2612.09956v1, p. 24, §6.2, the second question of Question 6.1, read with Definition 1.1 and Conjecture 1.2 on p. 2."
+    },
+    "dependencies": "Interpretation uses sections 1.1–1.2 and 6.2 of the pinned preprint. Lean uses Mathlib finite sets and real arithmetic. Alon 1987 provides continuous existence for the written solution.",
+    "domains": "Lean uses natural counts, finite ordinal indices and real bead values. The existential real discrepancy constant precedes all necklace and valuation inputs.",
+    "nonvacuity": "For each t at least two, take one colour and t beads, one of value 1 and the rest of value 0. The hypotheses hold, each share must receive one bead, and the absolute difference equals 1 for some pair.",
+    "preparer": "site-publication-039353a1571ffc26c1da831def20c590b39ff8f5",
+    "reviewer": "site-review-bNxlpJjTINk3liOlzLGTa3gbzyeBkFbgnsY4g-vo-Nw",
+    "source_sha256": "9123b992929e62f4adfbbc111eeeccaf292358e0099b3ccf392443bdb168c0dc",
+    "target_digest": "dfa851a06abb6c626c2bdf8a17ebe76fb578c5513e8c072dbdb4e37ee8bbf64a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Zuzanna Grabarz",
+      "Jarosław Grytczuk",
+      "Marta Więcławska"
+    ],
+    "locator": "arXiv:2612.09956v1, p. 24, §6.2, Question 6.1, second question. Definitions from §1.2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Alon, Grabarz, Grytczuk, and Więcławska posed the question. Their Theorem 2.1 proves the stronger EF1 bound for two recipients, and their Theorem 5.1 does so for three recipients and one colour. Alon (1987) proved the continuous splitting theorem used in §6.2.",
+    "revision": "039353a1571ffc26c1da831def20c590b39ff8f5",
+    "sha256": "9123b992929e62f4adfbbc111eeeccaf292358e0099b3ccf392443bdb168c0dc"
+  },
+  "source_digest": "9123b992929e62f4adfbbc111eeeccaf292358e0099b3ccf392443bdb168c0dc",
+  "sources": {
+    "README.md": {
+      "sha256": "9123b992929e62f4adfbbc111eeeccaf292358e0099b3ccf392443bdb168c0dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Data.Fintype.Basic\n\nopen scoped BigOperators\n\n/-- Positions of one colour on the open necklace. -/\ndef necklaceColourClass {n k : ℕ} (colour : Fin n → Fin k) (c : Fin k) :\n    Finset (Fin n) :=\n  Finset.univ.filter (fun bead => colour bead = c)\n\n/-- Positions assigned to one recipient. -/\ndef necklaceBundle {n t : ℕ} (owner : Fin n → Fin t) (recipient : Fin t) :\n    Finset (Fin n) :=\n  Finset.univ.filter (fun bead => owner bead = recipient)\n\n/-- Count changes of recipient between successive positions. -/\ndef necklaceCutCount {n t : ℕ} (owner : Fin n → Fin t) : ℕ :=\n  (Finset.univ.filter (fun bead : Fin n =>\n    if h : bead.val + 1 < n then owner bead ≠ owner ⟨bead.val + 1, h⟩\n    else False)).card\n\n/-- Largest bead value on the entire necklace, with zero for the empty necklace. -/\nnoncomputable def necklaceMaximumValue {n : ℕ} (value : Fin n → ℝ) : ℝ :=\n  if h : (Finset.univ : Finset (Fin n)).Nonempty then Finset.univ.sup' h value else 0\n\n/-- Total value of a recipient's bundle under the common valuation. -/\ndef necklaceBundleValue {n t : ℕ} (value : Fin n → ℝ) (owner : Fin n → Fin t)\n    (recipient : Fin t) : ℝ :=\n  ∑ bead ∈ necklaceBundle owner recipient, value bead\n\n/-- The displayed pairwise discrepancy formulation of Question 6.1, second question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (t : ℕ), 2 ≤ t →\n    ∃ discrepancy : ℝ, 0 ≤ discrepancy ∧\n      ∀ (n k : ℕ) (colour : Fin n → Fin k) (value : Fin n → ℝ),\n        1 ≤ k →\n        (∀ bead, 0 ≤ value bead) →\n        (∀ c, t ∣ (necklaceColourClass colour c).card) →\n        ∃ owner : Fin n → Fin t,\n          (∀ (c : Fin k) (i j : Fin t),\n            ((necklaceBundle owner i) ∩ (necklaceColourClass colour c)).card =\n            ((necklaceBundle owner j) ∩ (necklaceColourClass colour c)).card) ∧\n          necklaceCutCount owner ≤ (t - 1) * (k + 1) ∧\n          ∀ i j : Fin t,\n            |necklaceBundleValue value owner i - necklaceBundleValue value owner j| ≤\n              discrepancy * necklaceMaximumValue value\n",
+    "state": "preparing",
+    "target_digest": "dfa851a06abb6c626c2bdf8a17ebe76fb578c5513e8c072dbdb4e37ee8bbf64a"
+  },
+  "target_id": "proposition"
+}
