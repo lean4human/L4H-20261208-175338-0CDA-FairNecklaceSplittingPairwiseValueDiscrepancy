@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case t = 2 is included and c_t may be zero if it satisfies the bound.",
+      "clause": "uniform-constant",
+      "conclusion": "A single constant must serve every input for the fixed t.",
+      "definitions": "The real discrepancy is the manuscript constant c_t.",
+      "dependencies": "Question 6.1 gives the range for every t and k and uses the indexed c_t in its second question.",
+      "hypotheses": "The recipient count is a natural number at least two and the constant is nonnegative.",
+      "nonvacuity": "For each t, taking k = 1 and n = t gives a legal instance.",
+      "quantifiers": "For each t at least two, choose c_t before k, n, the colours, and the valuation.",
+      "scope_and_credit": "The four preprint authors ask for existence of a constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty necklace, unused colours can be dropped without increasing the required cut allowance. The empty necklace admits its unique empty assignment.",
+      "clause": "open-necklace-and-valuation",
+      "conclusion": "The input is a finite open necklace and one valuation on its beads shared by every recipient.",
+      "definitions": "Fin n orders the bead positions and Fin k labels the colours. Each necklaceColourClass is one fibre of the colour map.",
+      "dependencies": "Preprint §§1.1–1.2 and Definition 1.1.",
+      "hypotheses": "Every bead value is nonnegative and each colour count is divisible by t.",
+      "nonvacuity": "A one-colour necklace of length t permits unequal bead values, including zero.",
+      "quantifiers": "For all finite lengths, positive colour counts, colour maps, and real bead value maps satisfying the hypotheses.",
+      "scope_and_credit": "Question 6.1 uses a shared valuation. Question 6.2 uses one valuation for each recipient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent colour contributes zero to every bundle and all bundles are empty when n = 0.",
+      "clause": "exact-colour-quotas",
+      "conclusion": "Each share receives its total colour count divided by t because each bead belongs to exactly one bundle.",
+      "definitions": "The preimages of owner partition the bead positions into labelled bundles. Their intersections with the colour fibres count beads of each colour.",
+      "dependencies": "Definition 1.1 defines fairness. The paragraph after Question 6.1 reiterates exact per-colour cardinality.",
+      "hypotheses": "The divisibility hypothesis is per colour.",
+      "nonvacuity": "When there are t beads of one colour, all t bundles must receive one bead each.",
+      "quantifiers": "One allocation gives the count equality for every colour and every pair of recipients.",
+      "scope_and_credit": "Exact colour balance is required in the second question alongside the weaker value guarantee.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no closing gap on an open necklace. There are zero cuts for the empty assignment.",
+      "clause": "cut-cap",
+      "conclusion": "The number of adjacent owner changes is at most (t−1)(k+1).",
+      "definitions": "necklaceCutCount counts adjacent owner changes and excludes the last position. Cutting at precisely those gaps realizes the allocation.",
+      "dependencies": "Definition 1.1 defines cuts. Conjecture 1.2 and §6.2 give the upper-bound context.",
+      "hypotheses": "The necklace is linearly ordered, t is at least two and k is at least one.",
+      "nonvacuity": "An allocation with consecutive beads in different bundles contributes a cut. Remark 3.4 gives lower-bound examples.",
+      "quantifiers": "The same owner map that gives the colour quotas obeys the cut upper bound.",
+      "scope_and_credit": "The second question uses the base budget. The first allows an additive C_t and asks for EF1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n = 0 or all values vanish, the maximum and both sides of the inequality vanish. The colour and cut constraints still apply.",
+      "clause": "global-discrepancy",
+      "conclusion": "Absolute-value differences are bounded by c_t times the largest bead value on the entire necklace.",
+      "definitions": "necklaceBundleValue sums the shared bead values in the owner fibre. necklaceMaximumValue is the finite supremum over all bead positions.",
+      "dependencies": "Definition 1.1 supplies additive bundle values. The second sentence of Question 6.1 displays the absolute-value bound with the global maximum.",
+      "hypotheses": "All beads have nonnegative real values and the scale coefficient is nonnegative.",
+      "nonvacuity": "On the one-colour instance with t beads of values 1,0,…,0, fairness forces a pair with difference 1, so the constant must be at least one.",
+      "quantifiers": "Quantify over all pairs i,j for the chosen allocation and the same c_t.",
+      "scope_and_credit": "Theorems 2.1 and 5.1 of the preprint give EF1 in their stated ranges. Alon 1987 Theorem 1.2 supplies continuous splitting for the separate written derivation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83a43b96e4999dcdad16f5ff6e502a57c600117f6ff341795070bf04cb611246",
+  "repository": "lean4human/L4H-20261208-175338-0CDA-FairNecklaceSplittingPairwiseValueDiscrepancy",
+  "reviewer_operation": "site-review-bNxlpJjTINk3liOlzLGTa3gbzyeBkFbgnsY4g-vo-Nw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The versioned question asks for a fair t-splitting with the existing cut budget and displays a weaker pairwise value bound. Definition 1.1 fixes fairness and counts changes of owner. The Lean owner function assigns each bead once, so equality of all colour and bundle fibre intersections encodes exact per-colour quotas. The shared nonnegative value map and finite sums implement the original valuation. The existential real constant precedes every necklace and colour count as indicated by c_t, and multiplies the global maximum as displayed. The upper-bound reading agrees with Conjecture 1.2 and the cut convention. Removing unused colours or treating the empty necklace separately preserves the equivalence. The frozen manuscript and target agree on each clause. The four-author attribution and the prior continuous result agree with the cited versions.",
+  "source_digest": "9123b992929e62f4adfbbc111eeeccaf292358e0099b3ccf392443bdb168c0dc",
+  "target_id": "proposition"
+}
