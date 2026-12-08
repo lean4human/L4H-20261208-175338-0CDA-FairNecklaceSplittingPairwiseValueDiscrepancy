@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-175338-0CDA-FairNecklaceSplittingPairwiseValueDiscrepancy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $t\\geq 2$, does there exist a nonnegative real constant $c_t$ such that the following holds for every integer $k\\geq 1$?\n\nLet $x_1,\\ldots,x_n$ be the beads of a finite open necklace in their linear order. Each bead has one of $k$ colours and a nonnegative real value $v(x)$ under a common additive valuation. The number of beads of each colour is divisible by $t$.\n\nCan the beads be partitioned into $t$ labelled bundles $B_1,\\ldots,B_t$ so that each colour occurs equally often in each bundle, there are at most $(t-1)(k+1)$ cuts, and\n$$|v(B_i)-v(B_j)|\\leq c_t M\\qquad\\text{for all }i,j,$$\nwhere $v(B)=\\sum_{x\\in B}v(x)$ and $M$ is the maximum value of a bead on the entire necklace, with $M=0$ for the empty necklace? A cut is counted for each pair of consecutive beads assigned to different bundles.",
+          "title": "Pairwise value discrepancy in fair necklace splitting (Alon–Grabarz–Grytczuk–Więcławska, Question 6.1, second question)",
+          "value": "The question asks how closely a common total value can be balanced while exactly meeting every colour quota at the cut bound of Conjecture 1.2. The estimate would be uniform in the number of colours and the length of the necklace."
+        },
+        "zh": {
+          "statement": "对每个整数 $t\\geq 2$，是否存在一个非负实常数 $c_t$，使得对任意整数 $k\\geq 1$ 都有以下结论？\n\n设 $x_1,\\ldots,x_n$ 是有限开口项链上按直线顺序排列的珠子。每颗珠子的颜色取自 $k$ 种颜色。所有参与者共用同一个加性估值，每颗珠子 $x$ 的价值 $v(x)$ 是非负实数。每种颜色的珠子数都可被 $t$ 整除。\n\n能否将全部珠子分成 $t$ 份 $B_1,\\ldots,B_t$，使得每种颜色在各份中的珠子数相同，切割次数至多为 $(t-1)(k+1)$，且\n$$|v(B_i)-v(B_j)|\\leq c_t M\\qquad\\text{对任意 }i,j,$$\n其中 $v(B)=\\sum_{x\\in B}v(x)$，$M$ 是整条项链上最大的一颗珠子的价值，空项链约定 $M=0$？每对分在不同份中的相邻珠子计一次切割。",
+          "title": "公平项链分割中的两两价值差（Alon–Grabarz–Grytczuk–Więcławska 问题 6.1 第二问）",
+          "value": "这一问考察在猜想 1.2 的切割上界下精确满足逐色均分时，各份按同一估值计算的总价值能接近到什么程度。所求估计与颜色数和项链长度无关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "arXiv:2612.09956v1, p. 24, §6.2, Question 6.1, second question. Definitions from §1.2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk, and Więcławska posed the question. Their Theorem 2.1 proves the stronger EF1 bound for two recipients, and their Theorem 5.1 does so for three recipients and one colour. Alon (1987) proved the continuous splitting theorem used in §6.2.",
+        "revision": "039353a1571ffc26c1da831def20c590b39ff8f5",
+        "sha256": "9123b992929e62f4adfbbc111eeeccaf292358e0099b3ccf392443bdb168c0dc"
+      },
+      "state": "preparing",
+      "target_digest": "dfa851a06abb6c626c2bdf8a17ebe76fb578c5513e8c072dbdb4e37ee8bbf64a"
+    }
+  }
 }
